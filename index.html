@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ lang: 'en' }" :lang="$store.lang?.current || 'en'">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AAN Beauty Aesthetic Studio - Premium aesthetic treatments and beauty services">
+    <meta name="keywords" content="beauty, aesthetic, cosmetology, skincare, treatments">
+    <meta name="author" content="AAN Beauty Aesthetic Studio">
+    <title>AAN Beauty Aesthetic Studio</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L8 26 L11 26 L13 18 L19 18 L21 26 L24 26 Z M12.5 16 L16 8 L19.5 16 Z' fill='%23111111'/%3E%3C/svg%3E">
+    <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L8 26 L11 26 L13 18 L19 18 L21 26 L24 26 Z M12.5 16 L16 8 L19.5 16 Z' fill='%23111111'/%3E%3C/svg%3E" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L8 26 L11 26 L13 18 L19 18 L21 26 L24 26 Z M12.5 16 L16 8 L19.5 16 Z' fill='%23111111'/%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        // Initialize Alpine.js store before Alpine starts
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('lang', {
+                current: 'en',
+                translations: {
+                    en: {
+                        nav: {
+                            services: 'Services',
+                            pricing: 'Pricing',
+                            contact: 'Contact'
+                        },
+                        hero: {
+                            title: 'AAN BEAUTY AESTHETIC STUDIO',
+                            subtitle: 'Where beauty begins with care',
+                            badge1: 'VTCT Level 4 Laser & IPL',
+                            badge2: 'EU / UA / UK Diplomas'
+                        },
+                        about: {
+                            title: 'About Me',
+                            bio: 'With extensive training and certifications in aesthetic medicine, I bring a holistic approach to beauty treatments. My practice combines advanced techniques with personalized care, ensuring each client receives treatments tailored to their unique needs. Certified in VTCT Level 4 Laser & IPL, and holding diplomas from EU, UA, and UK institutions, I am committed to maintaining the highest standards of safety and excellence in every procedure.'
+                        },
+                        services: {
+                            title: 'Services & Pricing',
+                            subtitle: 'Premium aesthetic treatments with transparent pricing',
+                            categories: {
+                                cleaning: 'Cleaning & Hardware',
+                                peelings: 'Peelings',
+                                masks: 'Masks',
+                                removal: 'Removal Services',
+                                botulinum: 'Botulinum Therapy',
+                                collagen: 'Collagen Stimulators & Fillers',
+                                biorevitalisation: 'Bio Revitalisation',
+                                eyesLips: 'Eyes, Lips & Contouring',
+                                bodyHair: 'Body & Hair'
+                            },
+                            service: 'Service',
+                            price: 'Price',
+                            from: 'from'
+                        },
+                        contact: {
+                            title: 'Contact',
+                            addressLine1: '21 Mare Street',
+                            addressLine2: 'Bethnal Green, London',
+                            addressLine3: 'United Kingdom',
+                            formTitle: 'Get in Touch',
+                            formName: 'Name',
+                            formPhoneEmail: 'Phone or Email',
+                            formMessage: 'Message',
+                            formSubmit: 'Send Message'
+                        },
+                        footer: {
+                            rights: 'All rights reserved',
+                            follow: 'Follow Us'
+                        }
+                    },
+                    ua: {
+                        nav: {
+                            services: 'Послуги',
+                            pricing: 'Ціни',
+                            contact: 'Контакти'
+                        },
+                        hero: {
+                            title: 'AAN BEAUTY AESTHETIC STUDIO',
+                            subtitle: 'Місце, де краса починається з турботи',
+                            badge1: 'VTCT Level 4 Laser & IPL',
+                            badge2: 'EU / UA / UK Diplomas'
+                        },
+                        about: {
+                            title: 'Про Мене',
+                            bio: 'З великим досвідом та сертифікаціями в естетичній медицині, я надаю комплексний підхід до косметичних процедур. Моя практика поєднує передові техніки з індивідуальним підходом, забезпечуючи кожному клієнту процедури, адаптовані до їхніх унікальних потреб. Сертифікована з VTCT Level 4 Laser & IPL та маю дипломи від установ ЄС, України та Великобританії, я прагну підтримувати найвищі стандарти безпеки та якості в кожній процедурі.'
+                        },
+                        services: {
+                            title: 'Послуги та Ціни',
+                            subtitle: 'Преміум естетичні процедури з прозорими цінами',
+                            categories: {
+                                cleaning: 'Чистка та Апаратура',
+                                peelings: 'Пілінги',
+                                masks: 'Маски',
+                                removal: 'Послуги Видалення',
+                                botulinum: 'Ботулінотерапія',
+                                collagen: 'Колагенові Стимулятори та Філери',
+                                biorevitalisation: 'Біоревіталізація',
+                                eyesLips: 'Очі, Губи та Контурування',
+                                bodyHair: 'Тіло та Волосся'
+                            },
+                            service: 'Послуга',
+                            price: 'Ціна',
+                            from: 'від'
+                        },
+                        contact: {
+                            title: 'Контакти',
+                            addressLine1: '21 Mare Street',
+                            addressLine2: 'Bethnal Green, London',
+                            addressLine3: 'United Kingdom',
+                            formTitle: 'Зв\'яжіться з нами',
+                            formName: 'Ім\'я',
+                            formPhoneEmail: 'Телефон або Email',
+                            formMessage: 'Повідомлення',
+                            formSubmit: 'Надіслати'
+                        },
+                        footer: {
+                            rights: 'Всі права захищені',
+                            follow: 'Слідкуйте За Нами'
+                        }
+                    }
+                },
+                t(key) {
+                    const keys = key.split('.');
+                    let value = this.translations[this.current];
+                    for (const k of keys) {
+                        value = value?.[k];
+                    }
+                    return value || key;
+                }
+            });
+        });
+    </script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#111111',
+                        'secondary': '#6B6B6B',
+                        'accent': '#C9A24D',
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        *:focus-visible {
+            outline: 1px solid #C9A24D;
+            outline-offset: 2px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #111111;
+            background: #FFFFFF;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-weight: 300;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: #111111;
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+        }
+        
+        /* Premium Editorial Typography Scale */
+        h1 { 
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 300;
+            line-height: 0.95;
+            letter-spacing: -0.05em;
+        }
+        h2 { 
+            font-size: clamp(1.875rem, 4.5vw, 3rem);
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+        }
+        h3 { 
+            font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+        
+        p, body {
+            color: #111111;
+            font-size: 0.9375rem;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+        
+        @media (min-width: 768px) {
+            p, body {
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            p, body {
+                font-size: 1.0625rem;
+                line-height: 1.85;
+            }
+        }
+        
+        .text-secondary {
+            color: #6B6B6B;
+            font-weight: 300;
+        }
+        
+        /* Premium spacing system */
+        .section-spacing {
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section-spacing {
+                padding-top: 8rem;
+                padding-bottom: 8rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .section-spacing {
+                padding-top: 10rem;
+                padding-bottom: 10rem;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .section-spacing {
+                padding-top: 12rem;
+                padding-bottom: 12rem;
+            }
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .hero-overlay {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Premium hero styling */
+        .hero-content {
+            max-width: 42rem;
+        }
+        
+        
+        [x-cloak] {
+            display: none !important;
+        }
+        
+        .category-selector {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+            margin: 0 -1rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        
+        .category-selector::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .category-tab {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.875rem 1.25rem;
+            min-height: 44px;
+            font-size: 0.8125rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #6B6B6B;
+            white-space: nowrap;
+            transition: color 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            border: none;
+            border-bottom: 2px solid transparent;
+            background: none;
+            margin-right: 0.25rem;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .category-tab:first-child {
+            margin-left: 1rem;
+        }
+        
+        .category-tab:last-child {
+            margin-right: 1rem;
+        }
+        
+        .category-tab.active {
+            color: #111111;
+            font-weight: 400;
+            border-bottom-color: #C9A24D;
+        }
+        
+        .category-tab:hover {
+            color: #111111;
+        }
+        
+        @media (min-width: 1024px) {
+            .category-selector {
+                position: static;
+                border-bottom: none;
+                padding: 0;
+                margin: 0;
+                overflow: visible;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-bottom: 4rem;
+            }
+            
+            .category-tab {
+                margin: 0;
+                padding: 0.75rem 1.25rem;
+                min-height: auto;
+            }
+            
+            .category-tab:first-child,
+            .category-tab:last-child {
+                margin: 0;
+            }
+        }
+        
+        .pricing-category {
+            margin-bottom: 0;
+        }
+        
+        .pricing-category[style*="display: none"] {
+            display: none !important;
+        }
+        
+        .pricing-service-note {
+            font-size: 0.8125rem;
+            line-height: 1.6;
+            color: #6B6B6B;
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+        
+        @media (min-width: 768px) {
+            .pricing-service-note {
+                font-size: 0.875rem;
+                margin-top: 0.375rem;
+            }
+        }
+        
+        .pricing-category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+            font-weight: 300;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: #111111;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .pricing-category-title {
+                margin-bottom: 3rem;
+            }
+        }
+        
+        .pricing-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1.25rem 0;
+            min-height: 52px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .pricing-row:last-child {
+            border-bottom: none;
+        }
+        
+        @media (min-width: 768px) {
+            .pricing-row {
+                padding: 1rem 0;
+                min-height: auto;
+            }
+        }
+        
+        .pricing-service-wrapper {
+            flex: 1;
+            padding-right: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @media (min-width: 768px) {
+            .pricing-service-wrapper {
+                padding-right: 1rem;
+            }
+        }
+        
+        .pricing-service-name {
+            color: #111111;
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+        
+        @media (min-width: 768px) {
+            .pricing-service-name {
+                font-size: 1rem;
+            }
+        }
+        
+        .pricing-service-price {
+            color: #111111;
+            font-size: 0.9375rem;
+            font-weight: 400;
+            white-space: nowrap;
+            flex-shrink: 0;
+            letter-spacing: 0.02em;
+        }
+        
+        @media (min-width: 768px) {
+            .pricing-service-price {
+                font-size: 1rem;
+            }
+        }
+        
+        
+        .about-photo {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center;
+            border: none;
+        }
+        
+        @media (min-width: 1024px) {
+            .about-photo {
+                max-height: none;
+                height: auto;
+                object-fit: contain;
+            }
+        }
+        
+        .about-text {
+            max-width: 32rem;
+        }
+        
+        .contact-card {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #111111;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            outline: none;
+            transition: border-color 0.4s ease;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        
+        .form-input:focus {
+            border-bottom-color: #C9A24D;
+        }
+        
+        .form-input::placeholder {
+            color: #6B6B6B;
+            opacity: 0.6;
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6B6B6B;
+            margin-bottom: 0.75rem;
+        }
+        
+        .social-link {
+            transition: opacity 0.4s ease;
+        }
+        
+        .social-link:hover {
+            opacity: 0.7;
+        }
+        
+        .social-link:focus-visible {
+            outline: 1px solid #C9A24D;
+            outline-offset: 4px;
+        }
+        
+        .footer-social-link {
+            transition: opacity 0.4s ease, color 0.4s ease;
+        }
+        
+        .footer-social-link:hover {
+            opacity: 0.7;
+        }
+        
+        .footer-social-link:focus-visible {
+            outline: 1px solid #C9A24D;
+            outline-offset: 4px;
+        }
+        
+        .footer-divider {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.06);
+        }
+        
+        .header-nav-link {
+            position: relative;
+            padding: 1.5rem 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .header-nav-link:hover {
+            opacity: 0.6;
+        }
+        
+        .language-active {
+            position: relative;
+        }
+        
+        .language-active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #C9A24D;
+            transition: opacity 0.4s ease;
+        }
+        
+        button[class*="language"] {
+            transition: opacity 0.4s ease;
+        }
+        
+        button[class*="language"]:hover {
+            opacity: 0.7;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.08);
+            margin: 3rem 0 0 0;
+            width: 3rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section-divider {
+                margin: 3.5rem 0 0 0;
+                width: 4rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .section-divider {
+                margin: 4rem 0 0 0;
+                width: 5rem;
+            }
+        }
+        
+        /* Refined typography line heights */
+        p, li {
+            line-height: 1.7;
+        }
+        
+        
+        @media (max-width: 768px) {
+            .hero-video {
+                object-position: center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header 
+        class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[rgba(0,0,0,0.06)]" 
+        x-data="{ mobileMenuOpen: false }"
+    >
+        <nav class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#home" class="py-6">
+                    <span class="text-base font-display font-light text-primary tracking-[0.05em]">AAN BEAUTY</span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center">
+                    <a href="#services" class="header-nav-link text-primary font-light text-xs uppercase tracking-[0.15em] px-6" x-text="$store.lang.t('nav.services')"></a>
+                    <a href="#pricing" class="header-nav-link text-primary font-light text-xs uppercase tracking-[0.15em] px-6" x-text="$store.lang.t('nav.pricing')"></a>
+                    <a href="#contact" class="header-nav-link text-primary font-light text-xs uppercase tracking-[0.15em] px-6" x-text="$store.lang.t('nav.contact')"></a>
+                    
+                    <!-- Language Switcher -->
+                    <div class="flex items-center space-x-1 ml-12 pl-12 border-l border-[rgba(0,0,0,0.06)]">
+                        <button 
+                            @click="$store.lang.current = 'en'; document.documentElement.setAttribute('lang', 'en')"
+                            :class="$store.lang.current === 'en' ? 'language-active text-primary' : 'text-secondary'"
+                            class="text-xs font-normal uppercase tracking-wider py-6 px-3 focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-2"
+                            :aria-pressed="$store.lang.current === 'en'"
+                            aria-label="Switch to English"
+                        >
+                            EN
+                        </button>
+                        <span class="text-secondary text-xs" aria-hidden="true">/</span>
+                        <button 
+                            @click="$store.lang.current = 'ua'; document.documentElement.setAttribute('lang', 'ua')"
+                            :class="$store.lang.current === 'ua' ? 'language-active text-primary' : 'text-secondary'"
+                            class="text-xs font-normal uppercase tracking-wider py-6 px-3 focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-2"
+                            :aria-pressed="$store.lang.current === 'ua'"
+                            aria-label="Перемкнути на українську"
+                        >
+                            UA
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button 
+                    @click="mobileMenuOpen = !mobileMenuOpen"
+                    class="md:hidden text-primary min-h-[44px] min-w-[44px] px-4 py-3 focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-2 flex items-center justify-center"
+                    :aria-expanded="mobileMenuOpen"
+                    aria-label="Toggle navigation menu"
+                    aria-controls="mobile-menu"
+                >
+                    <span class="text-base font-normal uppercase tracking-wider" x-text="mobileMenuOpen ? 'Close' : 'Menu'"></span>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div 
+                id="mobile-menu"
+                x-show="mobileMenuOpen"
+                x-cloak
+                x-transition:enter="transition ease-out duration-400"
+                x-transition:enter-start="opacity-0"
+                x-transition:enter-end="opacity-100"
+                x-transition:leave="transition ease-in duration-300"
+                x-transition:leave-start="opacity-100"
+                x-transition:leave-end="opacity-0"
+                class="md:hidden border-t border-[rgba(0,0,0,0.06)]"
+                role="navigation"
+                aria-label="Mobile navigation"
+            >
+                <div>
+                    <a 
+                        href="#services" 
+                        @click="mobileMenuOpen = false" 
+                        class="block text-primary font-normal text-base uppercase tracking-wider min-h-[44px] py-4 px-4 flex items-center"
+                    >
+                        <span x-text="$store.lang.t('nav.services')"></span>
+                    </a>
+                    <a 
+                        href="#pricing" 
+                        @click="mobileMenuOpen = false" 
+                        class="block text-primary font-normal text-base uppercase tracking-wider min-h-[44px] py-4 px-4 flex items-center"
+                    >
+                        <span x-text="$store.lang.t('nav.pricing')"></span>
+                    </a>
+                    <a 
+                        href="#contact" 
+                        @click="mobileMenuOpen = false" 
+                        class="block text-primary font-normal text-base uppercase tracking-wider min-h-[44px] py-4 px-4 flex items-center"
+                    >
+                        <span x-text="$store.lang.t('nav.contact')"></span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-2 border-t border-[rgba(0,0,0,0.06)] px-4 py-4">
+                    <button 
+                        @click="$store.lang.current = 'en'; document.documentElement.setAttribute('lang', 'en'); mobileMenuOpen = false"
+                        :class="$store.lang.current === 'en' ? 'language-active text-primary' : 'text-secondary'"
+                        class="text-sm font-normal uppercase tracking-wider min-h-[44px] min-w-[44px] px-4 py-2 focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-2 flex items-center justify-center"
+                    >
+                        EN
+                    </button>
+                    <span class="text-secondary text-sm" aria-hidden="true">/</span>
+                    <button 
+                        @click="$store.lang.current = 'ua'; document.documentElement.setAttribute('lang', 'ua'); mobileMenuOpen = false"
+                        :class="$store.lang.current === 'ua' ? 'language-active text-primary' : 'text-secondary'"
+                        class="text-sm font-normal uppercase tracking-wider min-h-[44px] min-w-[44px] px-4 py-2 focus-visible:outline-1 focus-visible:outline-accent focus-visible:outline-offset-2 flex items-center justify-center"
+                    >
+                        UA
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-end overflow-hidden pt-20 md:pt-24">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="./hero-bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay absolute inset-0"></div>
+        
+        <div class="relative z-10 container mx-auto px-4 lg:px-12 pb-24 md:pb-32 lg:pb-64">
+            <div class="hero-content max-w-2xl">
+                <!-- Title -->
+                <h1 
+                    class="font-display font-light leading-[0.95] tracking-tight text-white mb-8 md:mb-12 lg:mb-16"
+                    x-text="$store.lang.t('hero.title')"
+                ></h1>
+                
+                <!-- Subtitle -->
+                <p 
+                    class="text-sm md:text-base font-body font-light text-white/75 md:text-white/70 mb-8 md:mb-10 lg:mb-12 leading-relaxed"
+                    x-text="$store.lang.t('hero.subtitle')"
+                ></p>
+                
+                <!-- Certifications -->
+                <p 
+                    class="text-xs font-display font-light text-white/50 uppercase tracking-[0.15em]"
+                >
+                    <span x-text="$store.lang.t('hero.badge1')"></span> • <span x-text="$store.lang.t('hero.badge2')"></span>
+                </p>
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section-spacing bg-white border-t border-[rgba(0,0,0,0.06)]">
+        <div class="container mx-auto px-4 lg:px-12 max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-20 lg:gap-24">
+                <!-- Text Content -->
+                <div class="order-2 lg:order-1 about-text flex flex-col justify-center" data-aos="fade-up">
+                    <h2 class="font-display font-light text-primary mb-6 md:mb-8" x-text="$store.lang.t('about.title')"></h2>
+                    <div class="section-divider"></div>
+                    <p class="text-secondary leading-relaxed mt-6 md:mt-8 font-light" x-text="$store.lang.t('about.bio')"></p>
+                </div>
+                
+                <!-- Photo -->
+                <div class="order-1 lg:order-2" data-aos="fade-up" data-aos-delay="100">
+                    <img 
+                        src="./about-photo.jpg" 
+                        alt="AAN Beauty Aesthetic Studio - About Me"
+                        class="about-photo"
+                        loading="lazy"
+                        onerror="this.style.display='none'"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Pricing Section -->
+    <section id="services" class="section-spacing bg-white border-t border-[rgba(0,0,0,0.06)]" x-data="{ activeCategory: 'cleaning' }">
+        <div class="container mx-auto px-4 lg:px-12 max-w-5xl">
+            <div class="mb-16 md:mb-24 lg:mb-32">
+                <h2 class="font-display font-light text-primary mb-6 md:mb-8" x-text="$store.lang.t('services.title')"></h2>
+                <div class="section-divider"></div>
+                <p class="text-secondary max-w-2xl mt-6 md:mt-8 font-light leading-relaxed" x-text="$store.lang.t('services.subtitle')"></p>
+            </div>
+            
+            <!-- Category Selector -->
+            <div class="category-selector">
+                <!-- Mobile: 5-6 categories -->
+                <button 
+                    @click="activeCategory = 'cleaning'"
+                    :class="{ 'active': activeCategory === 'cleaning' }"
+                    class="category-tab"
+                    x-cloak
+                    x-text="$store.lang?.t('services.categories.cleaning') || 'Cleaning & Hardware'"
+                ></button>
+                <button 
+                    @click="activeCategory = 'peelings'"
+                    :class="{ 'active': activeCategory === 'peelings' || activeCategory === 'masks' }"
+                    class="category-tab"
+                    x-cloak
+                    x-text="$store.lang?.t('services.categories.peelings') || 'Peelings'"
+                ></button>
+                <button 
+                    @click="activeCategory = 'removal'"
+                    :class="{ 'active': activeCategory === 'removal' }"
+                    class="category-tab"
+                    x-cloak
+                    x-text="$store.lang?.t('services.categories.removal') || 'Removal Services'"
+                ></button>
+                <button 
+                    @click="activeCategory = 'botulinum'"
+                    :class="{ 'active': activeCategory === 'botulinum' }"
+                    class="category-tab"
+                    x-cloak
+                    x-text="$store.lang?.t('services.categories.botulinum') || 'Botulinum Therapy'"
+                ></button>
+                <button 
+                    @click="activeCategory = 'collagen'"
+                    :class="{ 'active': activeCategory === 'collagen' || activeCategory === 'biorevitalisation' }"
+                    class="category-tab"
+                    x-cloak
+                    x-text="$store.lang?.t('services.categories.collagen') || 'Fillers & Revitalisation'"
+                ></button>
+                <button 
+                    @click="activeCategory = 'eyesLips'"
+                    :class="{ 'active': activeCategory === 'eyesLips' || activeCategory === 'bodyHair' }"
+                    class="category-tab"
+                    x-cloak
+                    x-text="$store.lang?.t('services.categories.eyesLips') || 'Contouring & Body'"
+                ></button>
+                
+                <!-- Desktop: All 9 categories (hidden on mobile) -->
+                <button 
+                    @click="activeCategory = 'masks'"
+                    :class="{ 'active': activeCategory === 'masks' }"
+                    class="category-tab hidden lg:inline-flex"
+                    x-cloak
+                    x-text="$store.lang?.t('services.categories.masks') || 'Masks'"
+                ></button>
+                <button 
+                    @click="activeCategory = 'biorevitalisation'"
+                    :class="{ 'active': activeCategory === 'biorevitalisation' }"
+                    class="category-tab hidden lg:inline-flex"
+                    x-cloak
+                    x-text="$store.lang?.t('services.categories.biorevitalisation') || 'Bio Revitalisation'"
+                ></button>
+                <button 
+                    @click="activeCategory = 'bodyHair'"
+                    :class="{ 'active': activeCategory === 'bodyHair' }"
+                    class="category-tab hidden lg:inline-flex"
+                    x-cloak
+                    x-text="$store.lang?.t('services.categories.bodyHair') || 'Body & Hair'"
+                ></button>
+            </div>
+            
+            <!-- Pricing Catalog -->
+            <div>
+                <!-- Category 1: Cleaning & Hardware -->
+                <div 
+                    id="category-cleaning" 
+                    class="pricing-category"
+                    x-show="activeCategory === 'cleaning'"
+                    x-transition:enter="transition ease-out duration-400"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    data-aos="fade-up"
+                >
+                    <h3 class="pricing-category-title" x-text="$store.lang.t('services.categories.cleaning')"></h3>
+                    <div class="space-y-0">
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Hydro Facial</span>
+                            </div>
+                            <span class="pricing-service-price">£120</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Ultrasonic</span>
+                            </div>
+                            <span class="pricing-service-price">£80</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Clean Bask</span>
+                            </div>
+                            <span class="pricing-service-price">£120</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">LED Therapy</span>
+                            </div>
+                            <span class="pricing-service-price">£35</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Microdermabrasion</span>
+                            </div>
+                            <span class="pricing-service-price">£80</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Microneedling</span>
+                            </div>
+                            <span class="pricing-service-price">£100</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Face, Neck, Decolletaje</span>
+                                <span class="pricing-service-note">Add Exosomes: +£100</span>
+                            </div>
+                            <span class="pricing-service-price">£200</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Microneedle RF Lifting</span>
+                                <span class="pricing-service-note">1 session £180 / Course of 4 (Face, Neck, Decolleté) £600</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 2: Peelings -->
+                <div 
+                    id="category-peelings" 
+                    class="pricing-category"
+                    x-show="activeCategory === 'peelings' || activeCategory === 'masks'"
+                    x-transition:enter="transition ease-out duration-400"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    data-aos="fade-up"
+                >
+                    <h3 class="pricing-category-title" x-text="$store.lang.t('services.categories.peelings')"></h3>
+                    <div class="space-y-0">
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">PRX T-33</span>
+                            </div>
+                            <span class="pricing-service-price">£120</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Bio Repel</span>
+                            </div>
+                            <span class="pricing-service-price">£120</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Salicylic Peeling</span>
+                            </div>
+                            <span class="pricing-service-price">£80</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Retinoic Peeling</span>
+                            </div>
+                            <span class="pricing-service-price">£80</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 3: Masks (shown under Peelings on mobile) -->
+                <div 
+                    id="category-masks" 
+                    class="pricing-category"
+                    x-show="activeCategory === 'masks'"
+                    x-transition:enter="transition ease-out duration-400"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    data-aos="fade-up"
+                >
+                    <h3 class="pricing-category-title" x-text="$store.lang.t('services.categories.masks')"></h3>
+                    <div class="space-y-0">
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Alginate / Collagen / Gel Masks</span>
+                            </div>
+                            <span class="pricing-service-price">£50</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 4: Removal Services -->
+                <div 
+                    id="category-removal" 
+                    class="pricing-category"
+                    x-show="activeCategory === 'removal'"
+                    x-transition:enter="transition ease-out duration-400"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    data-aos="fade-up"
+                >
+                    <h3 class="pricing-category-title" x-text="$store.lang.t('services.categories.removal')"></h3>
+                    <div class="space-y-0">
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Tattoo Removal</span>
+                                <span class="pricing-service-note">1 session</span>
+                            </div>
+                            <span class="pricing-service-price">£100</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Papillomas around eyes</span>
+                                <span class="pricing-service-note">1 unit</span>
+                            </div>
+                            <span class="pricing-service-price">£49</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Papillomas & Milia</span>
+                                <span class="pricing-service-note">1 unit £19 | 2-10 units £49 | 10-20 units £99</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Warts</span>
+                                <span class="pricing-service-note">1 unit</span>
+                            </div>
+                            <span class="pricing-service-price">£49</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 5: Botulinum Therapy -->
+                <div 
+                    id="category-botulinum" 
+                    class="pricing-category"
+                    x-show="activeCategory === 'botulinum'"
+                    x-transition:enter="transition ease-out duration-400"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    data-aos="fade-up"
+                >
+                    <h3 class="pricing-category-title" x-text="$store.lang.t('services.categories.botulinum')"></h3>
+                    <div class="space-y-0">
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Neuronox</span>
+                                <span class="pricing-service-note">1 zone £80 | 3 zones £220 | Full Face £450</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Dysport</span>
+                                <span class="pricing-service-note">1 zone £120 | 3 zones £350 | Full Face £600</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Botox Allergan</span>
+                                <span class="pricing-service-note">1 zone £100 | 3 zones £280 | Full Face £550</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Special</span>
+                                <span class="pricing-service-note">Platysma Bands £250, Bruxism £200, Trap Tox £220, Hyperhidrosis £300</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Small Zones</span>
+                                <span class="pricing-service-note">Lip Botox £60, Nose Botox £80, Chin Botox £50</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Botox for Men</span>
+                                <span class="pricing-service-note">+25%</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 6: Collagen Stimulators & Fillers -->
+                <div 
+                    id="category-collagen" 
+                    class="pricing-category"
+                    x-show="activeCategory === 'collagen' || activeCategory === 'biorevitalisation'"
+                    x-transition:enter="transition ease-out duration-400"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    data-aos="fade-up"
+                >
+                    <h3 class="pricing-category-title" x-text="$store.lang.t('services.categories.collagen')"></h3>
+                    <div class="space-y-0">
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Sculptra</span>
+                                <span class="pricing-service-note">1 vial £400 | 2 vials £700</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Aesthefill</span>
+                            </div>
+                            <span class="pricing-service-price">£500</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Radiesse</span>
+                                <span class="pricing-service-note">1.5ml £350 | 3ml £600</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Ellanse</span>
+                                <span class="pricing-service-note">1ml £500 | 2ml £800</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Karisma</span>
+                                <span class="pricing-service-note">2ml</span>
+                            </div>
+                            <span class="pricing-service-price">£350</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Exosomes ASCE</span>
+                            </div>
+                            <span class="pricing-service-price">£350</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Teoxane Redensity 1</span>
+                                <span class="pricing-service-note">1.3ml</span>
+                            </div>
+                            <span class="pricing-service-price">£450</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Gouri</span>
+                            </div>
+                            <span class="pricing-service-price">£250</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 7: Bio Revitalisation (shown under Collagen on mobile) -->
+                <div 
+                    id="category-biorevitalisation" 
+                    class="pricing-category"
+                    x-show="activeCategory === 'biorevitalisation'"
+                    x-transition:enter="transition ease-out duration-400"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    data-aos="fade-up"
+                >
+                    <h3 class="pricing-category-title" x-text="$store.lang.t('services.categories.biorevitalisation')"></h3>
+                    <div class="space-y-0">
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Profhilo</span>
+                                <span class="pricing-service-note">2ml</span>
+                            </div>
+                            <span class="pricing-service-price">£250</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Nucleofill</span>
+                                <span class="pricing-service-note">2ml</span>
+                            </div>
+                            <span class="pricing-service-price">£260</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Plinest</span>
+                                <span class="pricing-service-note">2ml</span>
+                            </div>
+                            <span class="pricing-service-price">£220</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Newest</span>
+                                <span class="pricing-service-note">2ml</span>
+                            </div>
+                            <span class="pricing-service-price">£220</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">RRS HA Long Lasting</span>
+                                <span class="pricing-service-note">3ml</span>
+                            </div>
+                            <span class="pricing-service-price">£250</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Skin Buster Ausse</span>
+                            </div>
+                            <span class="pricing-service-price">£160</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Aquvashine PTX</span>
+                            </div>
+                            <span class="pricing-service-price">£180</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 8: Eyes, Lips & Contouring -->
+                <div 
+                    id="category-eyesLips" 
+                    class="pricing-category"
+                    x-show="activeCategory === 'eyesLips' || activeCategory === 'bodyHair'"
+                    x-transition:enter="transition ease-out duration-400"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    data-aos="fade-up"
+                >
+                    <h3 class="pricing-category-title" x-text="$store.lang.t('services.categories.eyesLips')"></h3>
+                    <div class="space-y-0">
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Eyes</span>
+                                <span class="pricing-service-note">Juvelook PLLA £500, Teoxane Redensity 2 £300, Plinest Eye £220, RRS HA Eye £120</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Lips</span>
+                                <span class="pricing-service-note">Stylage M £250, Teosyal Kiss £250, Neauvia Organic £250, Bolotero £230, Neuramis £180</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Lip Filler Removal</span>
+                            </div>
+                            <span class="pricing-service-price">£100</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Chin</span>
+                                <span class="pricing-service-note">Stylage XL £250, Neuramis £180</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 9: Body & Hair (shown under Eyes/Lips on mobile) -->
+                <div 
+                    id="category-bodyHair" 
+                    class="pricing-category"
+                    x-show="activeCategory === 'bodyHair' || activeCategory === 'eyesLips'"
+                    x-transition:enter="transition ease-out duration-400"
+                    x-transition:enter-start="opacity-0"
+                    x-transition:enter-end="opacity-100"
+                    x-transition:leave="transition ease-in duration-300"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    data-aos="fade-up"
+                >
+                    <h3 class="pricing-category-title" x-text="$store.lang.t('services.categories.bodyHair')"></h3>
+                    <div class="space-y-0">
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Lipolytics</span>
+                                <span class="pricing-service-note">Lemon Bottle (10ml) £120, Desobody/Desoface £100-£120, Inno-TDS £80</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Hair Treatment</span>
+                                <span class="pricing-service-note">Dr.Cyj Filler £250, RRS XL Hair £150, Dermaheal HL £120</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                        <div class="pricing-row">
+                            <div class="pricing-service-wrapper">
+                                <span class="pricing-service-name">Thread Lifting</span>
+                                <span class="pricing-service-note">Aptos £1000, COG £900</span>
+                            </div>
+                            <span class="pricing-service-price">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section (anchor to services) -->
+    <section id="pricing" class="py-0 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <!-- Pricing is integrated in Services section above -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-spacing bg-white border-t border-[rgba(0,0,0,0.06)]">
+        <div class="container mx-auto px-4 lg:px-12 max-w-6xl">
+            <div class="mb-16 md:mb-24 lg:mb-32">
+                <h2 class="font-display font-light text-primary mb-6 md:mb-8" x-text="$store.lang.t('contact.title')"></h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-20">
+                <!-- Google Maps -->
+                <div class="contact-card overflow-hidden h-64 md:h-80 lg:h-full min-h-[400px] md:min-h-[500px] relative order-2 lg:order-1">
+                    <iframe 
+                        src="https://www.google.com/maps?q=21+Mare+Street,+Bethnal+Green,+London,+United+Kingdom&output=embed&hl=en"
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="AAN Beauty Aesthetic Studio Location"
+                        aria-label="Google Maps showing AAN Beauty Aesthetic Studio location at 21 Mare Street, Bethnal Green, London"
+                    ></iframe>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="contact-card p-8 md:p-12 lg:p-16 xl:p-20 order-1 lg:order-2">
+                    <!-- Address -->
+                    <div class="mb-12 md:mb-16 lg:mb-20">
+                        <div class="space-y-2 md:space-y-3">
+                            <p class="text-base md:text-lg text-primary leading-relaxed" x-text="$store.lang.t('contact.addressLine1')"></p>
+                            <p class="text-sm md:text-base text-secondary leading-relaxed" x-text="$store.lang.t('contact.addressLine2')"></p>
+                            <p class="text-sm md:text-base text-secondary leading-relaxed" x-text="$store.lang.t('contact.addressLine3')"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Methods -->
+                    <div class="border-t border-[rgba(0,0,0,0.06)] pt-8 md:pt-12 lg:pt-16">
+                        <div class="flex items-center space-x-8">
+                            <a 
+                                href="https://wa.me/447700900000" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="footer-social-link text-secondary hover:text-accent"
+                                aria-label="Contact via WhatsApp"
+                            >
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </a>
+                            
+                            <a 
+                                href="https://www.instagram.com/p/DSIBc9vDPHz/" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="footer-social-link text-secondary hover:text-accent"
+                                aria-label="Follow on Instagram"
+                            >
+                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-[rgba(0,0,0,0.06)] text-secondary">
+        <div class="container mx-auto px-4 lg:px-12">
+            <div class="py-16 lg:py-20">
+                <div class="flex flex-col md:flex-row items-center justify-between space-y-8 md:space-y-0">
+                    <!-- Copyright -->
+                    <div class="text-sm md:text-base font-light tracking-wide">
+                        <span class="text-primary">&copy; 2024</span>
+                        <span class="text-accent font-display font-normal"> AAN BEAUTY AESTHETIC STUDIO</span>
+                    </div>
+                    
+                    <!-- Social Icons -->
+                    <div class="flex items-center space-x-8">
+                        <a 
+                            href="https://www.instagram.com/p/DSIBc9vDPHz/" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="footer-social-link text-secondary hover:text-accent"
+                            aria-label="Instagram"
+                        >
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a 
+                            href="https://wa.me/447700900000" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="footer-social-link text-secondary hover:text-accent"
+                            aria-label="WhatsApp"
+                        >
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Initialization -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 400,
+            easing: 'ease-out',
+            once: true,
+            offset: 80
+        });
+        
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Re-initialize icons on language change
+        document.addEventListener('alpine:init', () => {
+            if (Alpine.store('lang')) {
+                Alpine.effect(() => {
+                    const lang = Alpine.store('lang');
+                    if (lang) {
+                        lang.current;
+                        setTimeout(() => lucide.createIcons(), 100);
+                    }
+                });
+            }
+        });
+        
+        // Active category tracking on scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const categories = ['cleaning', 'peelings', 'masks', 'removal', 'botulinum', 'collagen', 'biorevitalisation', 'eyesLips', 'bodyHair'];
+            const categoryElements = categories.map(id => document.getElementById(`category-${id}`));
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -70% 0px',
+                threshold: 0
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const categoryId = entry.target.id.replace('category-', '');
+                        const servicesSection = document.querySelector('#services');
+                        if (servicesSection && servicesSection.__x) {
+                            servicesSection.__x.$data.activeCategory = categoryId;
+                        }
+                    }
+                });
+            }, observerOptions);
+            
+            categoryElements.forEach(el => {
+                if (el) observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
